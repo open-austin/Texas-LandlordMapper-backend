@@ -39,11 +39,13 @@ export function mapProperty(data) {
 
   return {
     address: display(data.situs_address, 'Address Unknown'),
+    propertyId: present(data.situs_pid) || 'N/A',
     viabilityScore: 75,
     viabilityLabel: 'Calculated from Data',
 
     ownership: {
       owner: ownerName,
+      ownerEntity: present(data.corp_business_name) || ownerName,
       ownerNum: present(data.situs_pid) || display(data.group_assign),
       recentPurchase: formatDate(data.recent_purchase_date),
       management: display(data.agent_name, 'Not Listed'),
@@ -80,6 +82,11 @@ export function mapProperty(data) {
     organizing: {
       contacts: '0 leads in CRM',
       affinities: 'None listed',
+    },
+    provenance: {
+      source: 'PostgreSQL / Google Cloud SQL',
+      freshness: 'Update date not currently exposed',
+      originalRecordUrl: null,
     },
   };
 }
